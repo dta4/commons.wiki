@@ -1,4 +1,4 @@
-We love UI's. Because console is another UI, an *aliased* git [**hub** CLI][0] is used, here.
+We love UI's. Because console is another UI, the git [**hub** CLI][0] is used, here.
 
 [0]: https://hub.github.com/
 
@@ -23,8 +23,8 @@ git config --global hub.protocol https
 git config --global branch.autoSetupRebase remote
 
 export ORG=dta4
-export REP=d2sc
-# export USR=foobar
+export REP=foo
+export USR=bar
 ```
 
 #### Maintainer creates a *none empty* new upstream on github.com:
@@ -37,7 +37,7 @@ git branch stable master
 # git api /orgs/$ORG/repos -F name=$REP
 # git remote add -f origin https://github.com/$ORG/$REP
 # or instead:
-git create $ORG/$REP
+hub create $ORG/$REP
 git push origin --all
 cd .. && rm -Rf $REP
 ```
@@ -50,8 +50,8 @@ cd .. && rm -Rf $REP
 # git remote rename origin upstream
 # git remote add -f origin https://github.com/$USR/$REP
 # or instead:
-git clone $ORG/$REP && cd $REP
-git fork --remote-name=origin
+hub clone $ORG/$REP && cd $REP
+hub fork --remote-name=origin
 git branch -u origin/master
 git remote -v
 git branch -a
@@ -65,9 +65,9 @@ git rebase upstream/master
 git checkout -b branch
 # ...
 git commit -m '(Initial) commit.'
-# IMPORTANT: Without -b and -h attempts to push to upstream instead of origin
-#            Needs further investigation.
-git pull-request -b $ORG:master -h $USR:branch -p -m 'Requesting a (first) pull...'
+# IMPORTANT: Without -b and -h attempts to push to upstream instead of origin!
+#            Needs further investigation...
+hub pull-request -b $ORG:master -h $USR:branch -p -m 'Requesting a (first) pull...'
 ```
 
 #### Developer deletes branch after PR was merged to upstream:
