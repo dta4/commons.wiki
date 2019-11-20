@@ -76,6 +76,7 @@ git commit -m '(Initial) commit.'
 #            ...hub attempts to push branch to upstream instead of origin!
 hub pull-request -b $ORG:master -h $USR:branch -p -m 'Requesting a (first) pull...'
 ```
+If you have **upstream write access**, please **refrain** from using the **GitHub UI** for creating PRs, because GitHub will create the PR branch inside the main repository rather than inside your fork.
 
 #### Developer deletes branch on clone and fork after PR was merged to upstream:
 ```bash
