@@ -37,7 +37,6 @@ git branch stable master
 # git api /orgs/$ORG/repos -F name=$REP
 # git remote add -f origin https://github.com/$ORG/$REP
 # or instead:
-git config hub.protocol https
 hub create $ORG/$REP
 git push origin --all
 cd .. && rm -Rf $REP
