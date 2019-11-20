@@ -52,8 +52,10 @@ cd .. && rm -Rf $REP
 # or instead:
 hub clone $ORG/$REP && cd $REP
 hub fork --remote-name=origin
-git branch -u origin/master
+# IMPORTANT: Never push to upstream master
+git remote set-url --push upstream no_push
 git remote -v
+git branch -u origin/master
 git branch -a
 ```
 
@@ -66,7 +68,6 @@ git checkout -b branch
 # ...
 git commit -m '(Initial) commit.'
 # IMPORTANT: Without -b and -h attempts to push to upstream instead of origin!
-#            Needs further investigation...
 hub pull-request -b $ORG:master -h $USR:branch -p -m 'Requesting a (first) pull...'
 ```
 
