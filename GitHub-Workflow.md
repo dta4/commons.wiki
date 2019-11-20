@@ -5,6 +5,9 @@ We love UI's. Because console is another UI, the git [**hub** CLI][0] is used, h
 [0]: https://hub.github.com/
 [1]: https://github.com/kubernetes/community/blob/master/contributors/guide/github-workflow.md
 
+<details>
+<summary>install github cli...</summary>
+
 ```bash
 # install hub binary
 curl -sL https://github.com/github/hub/releases/download/v2.12.8/hub-linux-amd64-2.12.8.tgz |\
@@ -17,6 +20,10 @@ curl -sL https://github.com/github/hub/releases/download/v2.12.8/hub-linux-amd64
 # alias hub
 eval "$(hub alias -s)"
 ```
+</details>
+
+<details>
+<summary>setup your environment...</summary>
 
 ```bash
 # HTTPS instead of git or SSH
@@ -29,8 +36,11 @@ export ORG=dta4
 export REP=foo
 export USR=bar
 ```
+</details>
 
-#### Maintainer creates a *none empty* new upstream on github.com:
+<details>
+<summary>maintainer creates a <i>none empty</i> new upstream on github.com...</summary>
+
 ```bash
 mkdir $REP && cd $REP && touch .gitkeep
 git init
@@ -44,8 +54,11 @@ hub create $ORG/$REP
 git push origin --all
 cd .. && rm -Rf $REP
 ```
+</details>
 
-#### Developer creates local clone and fork on github.com:
+<details>
+<summary><b>developer creates local clone and fork on github.com...</b></summary>
+
 ```bash
 # https://developer.github.com/v3/repos/forks/#create-a-fork
 # git clone https://github.com/$ORG/$REP && cd $REP
@@ -63,8 +76,11 @@ git branch -a
 # enforce rebasing instead of merging
 git config branch.autoSetupRebase always
 ```
+</details>
 
-#### Developer branches, publishes local commits to fork and contributes via PR to upstream:
+<details>
+<summary><b>developer branches, publishes local commits to fork and contributes via PR to upstream...</b></summary>
+
 ```bash
 git fetch upstream
 git checkout master
@@ -76,20 +92,28 @@ git commit -m '(Initial) commit.'
 #            ...hub attempts to push branch to upstream instead of origin!
 hub pull-request -b $ORG:master -h $USR:branch -p -m 'Requesting a (first) pull...'
 ```
+</details>
+
 If you have **upstream write access**, please **refrain** from using the **GitHub UI** for creating PRs, because GitHub will create the PR branch inside the main repository rather than inside your fork.
 
-#### Developer deletes branch on clone and fork after PR was merged to upstream:
+<details>
+<summary>developer deletes branch on clone and fork after PR was merged to upstream...</summary>
+
 ```bash
 git checkout master
 git branch -d branch
 git branch -dr origin/branch
 git push origin --delete branch
 ```
+</details>
 
-#### Developer keeps the fork in sync with the upstream:
+<details>
+<summary>developer keeps the fork in sync with the upstream...</summary>
+
 ```bash
 git fetch upstream
 git checkout master
 git rebase upstream/master
 git push origin
 ```
+</details>
