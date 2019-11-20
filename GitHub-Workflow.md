@@ -57,6 +57,8 @@ git remote set-url --push upstream no_push
 git remote -v
 git branch -u origin/master
 git branch -a
+# enforce rebasing instead of merging
+git config branch.autoSetupRebase always
 ```
 
 #### Developer branches, publishes local commits to fork and contributes via PR to upstream:
