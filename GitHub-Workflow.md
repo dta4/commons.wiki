@@ -42,7 +42,7 @@ git push origin --all
 cd .. && rm -Rf $REP
 ```
 
-#### Developer creates fork on github.com:
+#### Developer creates local clone and fork on github.com:
 ```bash
 # https://developer.github.com/v3/repos/forks/#create-a-fork
 # git clone https://github.com/$ORG/$REP && cd $REP
@@ -73,7 +73,7 @@ git commit -m '(Initial) commit.'
 hub pull-request -b $ORG:master -h $USR:branch -p -m 'Requesting a (first) pull...'
 ```
 
-#### Developer deletes branch after PR was merged to upstream:
+#### Developer deletes branch on clone and fork after PR was merged to upstream:
 ```bash
 git checkout master
 git branch -d branch
