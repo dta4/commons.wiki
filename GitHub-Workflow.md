@@ -1,6 +1,9 @@
+Strongly inspired by [k8s][1] community guide.
+
 We love UI's. Because console is another UI, the git [**hub** CLI][0] is used, here.
 
 [0]: https://hub.github.com/
+[1]: https://github.com/kubernetes/community/blob/master/contributors/guide/github-workflow.md
 
 ```bash
 # install hub binary
