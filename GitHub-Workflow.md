@@ -69,7 +69,8 @@ git rebase upstream/master
 git checkout -b branch
 # ...
 git commit -m '(Initial) commit.'
-# IMPORTANT: Without -h as explicit source, hub attempts to push branch to upstream instead of origin!
+# IMPORTANT: Without -h as explicit source...
+#            ...hub attempts to push branch to upstream instead of origin!
 hub pull-request -b $ORG:master -h $USR:branch -p -m 'Requesting a (first) pull...'
 ```
 
