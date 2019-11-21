@@ -43,16 +43,29 @@ export USR=bar
 
 ```bash
 mkdir $REP && cd $REP && touch .gitkeep
+
 git init
 git add . && git commit -m "It begins."
 git branch stable master
+
 # https://developer.github.com/v3/repos/#create
-# git api /orgs/$ORG/repos -F name=$REP
+# hub api /orgs/$ORG/repos -F name=$REP
 # git remote add -f origin https://github.com/$ORG/$REP
 # or instead:
 hub create $ORG/$REP
+
 git push origin --all
 cd .. && rm -Rf $REP
+
+# https://developer.github.com/v3/repos/#edit
+cat <<EOT | hub api /repos/$ORG/$REP -XPATCH --input -
+{
+  "description": "Hello world!",
+  "private": false,
+  "allow_merge_commit": false,
+  "allow_rebase_merge": false
+}
+EOT
 ```
 </details>
 
@@ -62,17 +75,20 @@ cd .. && rm -Rf $REP
 ```bash
 # https://developer.github.com/v3/repos/forks/#create-a-fork
 # git clone https://github.com/$ORG/$REP && cd $REP
-# git api -X POST /repos/$ORG/$REP/forks
+# hub api -X POST /repos/$ORG/$REP/forks
 # git remote rename origin upstream
 # git remote add -f origin https://github.com/$USR/$REP
 # or instead:
 hub clone $ORG/$REP && cd $REP
 hub fork --remote-name=origin
+
 # IMPORTANT: Never push to upstream master
 git remote set-url --push upstream no_push
 git remote -v
+
 git branch -u origin/master
 git branch -a
+
 # enforce rebasing instead of merging
 git config branch.autoSetupRebase always
 ```
@@ -85,9 +101,12 @@ git config branch.autoSetupRebase always
 git fetch upstream
 git checkout master
 git rebase upstream/master
+
 git checkout -b branch
+
 # ...
 git commit -m '(Initial) commit.'
+
 # IMPORTANT: Without -h as explicit source...
 #            ...hub attempts to push branch to upstream instead of origin!
 hub pull-request -b $ORG:master -h $USR:branch -p -m 'Requesting a (first) pull...'
