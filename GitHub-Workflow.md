@@ -111,7 +111,7 @@ git commit -m '(Initial) commit.'
 #            ...hub attempts to push branch to upstream instead of origin!
 hub pull-request -b $ORG:master -h $USR:branch -p -m 'Requesting a (first) pull...'
 
-# Until your PR is merged, you can still contribute to it...
+# Until your PR is merged, still contribute to it.
 # ...
 git commit -m 'Another commit.'
 git push origin
