@@ -112,6 +112,7 @@ git commit -m '(Initial) commit.'
 hub pull-request -b $ORG:master -h $USR:branch -p -m 'Requesting a (first) pull...'
 
 # Until your PR is merged, you can still contribute to it...
+# ...
 git commit -m 'Another commit.'
 git push origin
 ```
