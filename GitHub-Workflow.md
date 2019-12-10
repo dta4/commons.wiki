@@ -82,7 +82,7 @@ EOT
 hub clone $ORG/$REP && cd $REP
 hub fork --remote-name=origin
 
-# IMPORTANT: Never push to upstream master
+# IMPORTANT: Never push to upstream
 git remote set-url --push upstream no_push
 git remote -v
 
@@ -100,7 +100,7 @@ git config branch.autoSetupRebase always
 ```bash
 git clone https://github.com/$USR/$REP && cd $REP
 git remote add upstream https://github.com/$ORG/$REP
-# IMPORTANT: Never push to upstream master
+# IMPORTANT: Never push to upstream
 git remote set-url --push upstream no_push
 git remote -v
 git branch -a
