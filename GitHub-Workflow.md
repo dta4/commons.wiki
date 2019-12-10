@@ -70,7 +70,7 @@ EOT
 </details>
 
 <details>
-<summary><b>developer creates local clone and fork on github.com...</b></summary>
+<summary><b>developer creates fork on github.com and local clone...</b></summary>
 
 ```bash
 # https://developer.github.com/v3/repos/forks/#create-a-fork
@@ -89,6 +89,21 @@ git remote -v
 git branch -u origin/master
 git branch -a
 
+# enforce rebasing instead of merging
+git config branch.autoSetupRebase always
+```
+</details>
+
+<details>
+<summary>if the fork is already there, developer creates local clone, only...</summary>
+
+```bash
+git clone https://github.com/$USR/$REP && cd $REP
+git remote add upstream https://github.com/$ORG/$REP
+# IMPORTANT: Never push to upstream master
+git remote set-url --push upstream no_push
+git remote -v
+git branch -a
 # enforce rebasing instead of merging
 git config branch.autoSetupRebase always
 ```
