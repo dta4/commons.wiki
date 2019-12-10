@@ -95,7 +95,7 @@ git config branch.autoSetupRebase always
 </details>
 
 <details>
-<summary>if the fork is already there, developer creates local clone, only...</summary>
+<summary>if the fork is already there, developer instead creates local clone only...</summary>
 
 ```bash
 git clone https://github.com/$USR/$REP && cd $REP
