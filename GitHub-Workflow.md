@@ -1,9 +1,10 @@
-Strongly inspired by [k8s][1] community guide.
+Strongly inspired by [k8s][2] community guide.
 
-We love UI's. Because console is another UI, the git [**hub** CLI][0] is used, here.
+We love UI's. Because console is another UI, the git [**hub** CLI][0] and the [github **CLI**][1] are used, here.
 
 [0]: https://hub.github.com/
-[1]: https://github.com/kubernetes/community/blob/master/contributors/guide/github-workflow.md
+[1]: https://cli.github.com/
+[2]: https://github.com/kubernetes/community/blob/master/contributors/guide/github-workflow.md
 
 <details>
 <summary>install github cli...</summary>
@@ -13,12 +14,19 @@ We love UI's. Because console is another UI, the git [**hub** CLI][0] is used, h
 curl -sL https://github.com/github/hub/releases/download/v2.12.8/hub-linux-amd64-2.12.8.tgz |\
  sudo tar -C /usr/local/bin -xvzf- --strip-components=2 hub-linux-amd64-2.12.8/bin/hub
 
-# install bash completion
+# install hub bash completion
 curl -sL https://github.com/github/hub/releases/download/v2.12.8/hub-linux-amd64-2.12.8.tgz |\
  sudo tar -C /etc/bash_completion.d -xvzf- --strip-components=2 hub-linux-amd64-2.12.8/etc/hub.bash_completion.sh
 
 # alias hub
 eval "$(hub alias -s)"
+
+# install gh
+curl -sL https://github.com/cli/cli/releases/download/v2.3.0/gh_2.3.0_linux_amd64.tar.gz |\
+ tar -C ~/.local -xvzf- --strip-components=1
+
+# install gh bash completion
+eval "$(gh completion -s bash)"
 ```
 </details>
 
@@ -26,8 +34,11 @@ eval "$(hub alias -s)"
 <summary>setup your environment...</summary>
 
 ```bash
-# HTTPS instead of git or SSH
+# HTTPS instead of git or SSH for hub
 git config --global hub.protocol https
+
+# HTTPS instead of git or SSH for gh
+gh config set git_protocol https --host github.com
 
 # enforce rebasing instead of merging on git pull
 git config --global branch.autoSetupRebase remote
@@ -35,6 +46,9 @@ git config --global branch.autoSetupRebase remote
 export ORG=dta4
 export REP=foo
 export USR=bar
+
+# login into github.com
+gh auth login
 ```
 </details>
 
