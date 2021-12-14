@@ -93,8 +93,10 @@ EOT
 # git remote rename origin upstream
 # git remote add -f origin https://github.com/$USR/$REP
 # or instead:
-hub clone $ORG/$REP && cd $REP
-hub fork --remote-name=origin
+# hub clone $ORG/$REP && cd $REP
+# hub fork --remote-name=origin
+# or instead:
+gh repo fork $ORG/$REP --clone=true && cd $REP
 
 # IMPORTANT: Never push to upstream
 git remote set-url --push upstream no_push
