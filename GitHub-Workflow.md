@@ -104,7 +104,7 @@ cd .. && rm -Rf $REP
 # hub clone $ORG/$REP && cd $REP
 # hub fork --remote-name=origin
 # or instead:
-gh repo fork $ORG/$REP --clone=true && cd $REP
+gh repo fork $ORG/$REP --clone --remote && cd $REP
 
 # IMPORTANT: Never push to upstream
 git remote set-url --push upstream no_push
