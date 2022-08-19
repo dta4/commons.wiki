@@ -150,7 +150,7 @@ git commit -m '(Initial) commit.'
 #            ...hub attempts to push branch to upstream instead of origin!
 # hub pull-request -b $ORG:master -h $USR:branch -p -m 'Requesting a (first) pull...'
 
-gh pr create --repo dns3l/auth -B $ORG:master -H $USR:branch -d \
+gh pr create --repo $ORG/$REP -B $ORG:master -H $USR:branch -d \
  --title "It begins with a (first) pull" --body "Let's contribute to upstream"
 
 # Until your PR is merged, still contribute to it.
