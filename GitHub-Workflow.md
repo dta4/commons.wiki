@@ -22,7 +22,7 @@ curl -sL https://github.com/github/hub/releases/download/v2.12.8/hub-linux-amd64
 eval "$(hub alias -s)"
 
 # install gh
-curl -sL https://github.com/cli/cli/releases/download/v2.3.0/gh_2.3.0_linux_amd64.tar.gz |\
+curl -sL https://github.com/cli/cli/releases/download/v2.14.4/gh_2.14.4_linux_amd64.tar.gz |\
  tar -C ~/.local -xvzf- --strip-components=1
 
 # install gh bash completion
@@ -69,20 +69,25 @@ git branch stable master
 # hub create $ORG/$REP
 
 gh repo create $ORG/$REP --public
-git remote add origin https://github.com/$ORG/$REP
+gh repo edit $ORG/$REP \
+ --description "Hello world." \
+ --allow-forking --default-branch master --delete-branch-on-merge \
+ --enable-rebase-merge=false --enable-squash-merge=true --enable-merge-commit=false \
+ --enable-issues=true --enable-projects=false --enable-wiki=false
 
+git remote add origin https://github.com/$ORG/$REP
 git push origin --all
 cd .. && rm -Rf $REP
 
 # https://developer.github.com/v3/repos/#edit
-cat <<EOT | hub api /repos/$ORG/$REP -XPATCH --input -
-{
-  "description": "Hello world!",
-  "private": false,
-  "allow_merge_commit": false,
-  "allow_rebase_merge": false
-}
-EOT
+# cat <<EOT | hub api /repos/$ORG/$REP -XPATCH --input -
+# {
+#   "description": "Hello world!",
+#   "private": false,
+#   "allow_merge_commit": false,
+#   "allow_rebase_merge": false
+# }
+# EOT
 ```
 </details>
 
